@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#4338ca"/></linearGradient>
+<pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+<radialGradient id="r" cx=".75" cy=".2" r=".7"><stop offset="0" stop-color="#818cf8" stop-opacity=".55"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#p)"/><rect width="640" height="360" fill="url(#r)"/>
+<g transform="translate(320 180)"><rect x="-150" y="-100" width="220" height="140" rx="16" fill="#4338ca" stroke="#c7d2fe" stroke-width="5" transform="rotate(-10)"/><rect x="-80" y="-80" width="240" height="160" rx="18" fill="#fff"/><text x="40" y="-30" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="22" fill="#4338ca">QUESTION</text><text x="40" y="10" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#334155">What does TCP's</text><text x="40" y="36" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#334155">3-way handshake do?</text><circle cx="150" cy="70" r="34" fill="#10b981" stroke="#fff" stroke-width="5"/><path d="M135 70l11 11 20-22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+</svg>

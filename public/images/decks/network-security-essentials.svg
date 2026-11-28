@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient>
+<pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+<radialGradient id="r" cx=".75" cy=".2" r=".7"><stop offset="0" stop-color="#ef4444" stop-opacity=".55"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#p)"/><rect width="640" height="360" fill="url(#r)"/>
+<g transform="translate(320 165)"><g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="-110" y="-70" width="220" height="140" rx="8"/><path d="M-110 -23h220M-110 23h220M-40 -70v47M40 -70v47M0 -23v46M-75 -23v46M75 -23v46M-40 23v47M40 23v47"/></g><path d="M80 10 l55 20v40c0 35-25 55-55 65c-30-10-55-30-55-65v-40z" fill="#ef4444" stroke="#fff" stroke-width="8"/><path d="M60 70l15 15 30-30" stroke="#fff"  fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/></g>
+<text x="320" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="4" fill="#fff" fill-opacity=".85">FIREWALL</text>
+</svg>

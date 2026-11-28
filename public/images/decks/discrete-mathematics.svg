@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+<pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+<radialGradient id="r" cx=".75" cy=".2" r=".7"><stop offset="0" stop-color="#a855f7" stop-opacity=".55"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#p)"/><rect width="640" height="360" fill="url(#r)"/>
+<g transform="translate(320 165)"><circle cx="-45" cy="0" r="85" fill="#a855f7" fill-opacity=".45" stroke="#fff" stroke-width="7"/><circle cx="45" cy="0" r="85" fill="#a855f7" fill-opacity=".45" stroke="#fff" stroke-width="7"/><text x="-80" y="14" text-anchor="middle" font-family="serif" font-size="44" fill="#fff">A</text><text x="80" y="14" text-anchor="middle" font-family="serif" font-size="44" fill="#fff">B</text><text x="0" y="14" text-anchor="middle" font-family="serif" font-size="36" fill="#fff">∩</text><text x="0" y="-100" text-anchor="middle" font-family="serif" font-size="28" fill="#e9d5ff">∀x ∃y (p ∧ q) → r</text></g>
+<text x="320" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="4" fill="#fff" fill-opacity=".85">LOGIC &amp; SETS</text>
+</svg>

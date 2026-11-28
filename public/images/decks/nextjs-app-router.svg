@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0c4a6e"/></linearGradient>
+<pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+<radialGradient id="r" cx=".75" cy=".2" r=".7"><stop offset="0" stop-color="#0ea5e9" stop-opacity=".55"/><stop offset="1" stop-color="#0ea5e9" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#p)"/><rect width="640" height="360" fill="url(#r)"/>
+<g transform="translate(320 165)"><g font-family="monospace" font-size="24" fill="#fff"><text x="-150" y="-80">app/</text><text x="-110" y="-40">layout.tsx</text><text x="-110" y="0">page.tsx</text><text x="-110" y="40">decks/[id]/</text><text x="-70" y="80" fill="#7dd3fc">page.tsx</text><text x="-70" y="115" fill="#7dd3fc">loading.tsx</text></g><path d="M-130 -70v190M-130 -48h15M-130 -8h15M-130 32h15M-90 50v70M-90 72h15M-90 107h15" stroke="#7dd3fc" stroke-width="3" fill="none"/></g>
+<text x="320" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="4" fill="#fff" fill-opacity=".85">APP ROUTER</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#312e81"/></linearGradient>
+<pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+<radialGradient id="r" cx=".75" cy=".2" r=".7"><stop offset="0" stop-color="#6366f1" stop-opacity=".55"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#p)"/><rect width="640" height="360" fill="url(#r)"/>
+<g transform="translate(320 165)"><rect x="-80" y="-80" width="160" height="160" rx="16" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="-42" y="-42" width="84" height="84" rx="8" fill="#6366f1" stroke="#fff" stroke-width="6"/><g stroke="#fff"  fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"><path d="M-40 -80v-30M0 -80v-30M40 -80v-30M-40 80v30M0 80v30M40 80v30M-80 -40h-30M-80 0h-30M-80 40h-30M80 -40h30M80 0h30M80 40h30"/></g><text x="0" y="10" text-anchor="middle" font-family="monospace" font-weight="700" font-size="28" fill="#fff">CPU</text></g>
+<text x="320" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="4" fill="#fff" fill-opacity=".85">OS KERNEL</text>
+</svg>

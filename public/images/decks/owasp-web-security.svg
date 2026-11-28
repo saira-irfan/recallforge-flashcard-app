@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient>
+<pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+<radialGradient id="r" cx=".75" cy=".2" r=".7"><stop offset="0" stop-color="#ef4444" stop-opacity=".55"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#p)"/><rect width="640" height="360" fill="url(#r)"/>
+<g transform="translate(320 165)"><path d="M0 -110l100 35v60c0 70-45 110-100 130c-55-20-100-60-100-130v-60z" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#fff"  fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"><ellipse cx="0" cy="15" rx="28" ry="38"/><path d="M-28 0h-30M28 0h30M-26 30h-30M26 30h30M-12-25l-15-20M12-25l15-20M0-20v72"/></g></g>
+<text x="320" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="4" fill="#fff" fill-opacity=".85">APPSEC</text>
+</svg>

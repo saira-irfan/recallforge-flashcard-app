@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+<pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+<radialGradient id="r" cx=".75" cy=".2" r=".7"><stop offset="0" stop-color="#a855f7" stop-opacity=".55"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#p)"/><rect width="640" height="360" fill="url(#r)"/>
+<g transform="translate(320 165)"><path d="M-180 90 C-90 90 -60 -90 0 -90 S90 90 180 90" stroke="#fff"  fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/><path d="M-180 90h360" stroke="#fff"  fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><rect x="85" y="-115" width="80" height="80" rx="14" fill="#a855f7" stroke="#fff" stroke-width="6"/><g fill="#fff"><circle cx="105" cy="-95" r="8"/><circle cx="125" cy="-75" r="8"/><circle cx="145" cy="-55" r="8"/></g><text x="-180" y="-60" font-family="serif" font-style="italic" font-size="26" fill="#e9d5ff">P(A|B)</text></g>
+<text x="320" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="4" fill="#fff" fill-opacity=".85">PROBABILITY</text>
+</svg>
