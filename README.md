@@ -73,7 +73,7 @@ npm run build
 
 - **GitHub Repository:** _add link_
 - **Video Demo:** _add Google Drive / YouTube link (Anyone with the link → Viewer)_
-- **Live Demo (Vercel):** _add link if deployed_
+- **Live Demo :** (https://flashcardstudyapp.netlify.app)
 
 ---
 
