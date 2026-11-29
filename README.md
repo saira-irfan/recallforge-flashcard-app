@@ -71,8 +71,8 @@ npm run build
 
 ## 🔗 Links
 
-- **GitHub Repository:** _add link_
-- **Video Demo:** _add Google Drive / YouTube link (Anyone with the link → Viewer)_
+- **GitHub Repository:** https://github.com/saira-irfan/recallforge-flashcard-app
+- **Video Demo:** https://drive.google.com/file/d/1gRc3YrJLF9f3_l59yAyh_o5diR0lj-1O/view?usp=drive_link
 - **Live Demo :** (https://flashcardstudyapp.netlify.app)
 
 ---
