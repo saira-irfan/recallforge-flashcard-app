@@ -5,24 +5,24 @@ import { Button } from "@/components/Button";
 export const metadata: Metadata = {
   title: "About RecallForge",
   description:
-    "Learn about RecallForge's active-recall design and Next.js 16 architecture.",
+    "Learn about RecallForge's active-recall design and full-stack Next.js 16 architecture.",
 };
 
 const ARCHITECTURE_HIGHLIGHTS = [
   {
     title: "Server-First App Router",
     detail:
-      "All display pages (/ , /decks, /decks/[id], /progress, /create, /about) remain Server Components exporting SEO metadata and passing typed mock data down.",
+      "Pages read directly from Prisma on the server, while mutations run through validated Server Actions ('use server') and RESTful Route Handlers under app/api/.",
   },
   {
-    title: "Focused Client Boundaries",
+    title: "Auth & Role-Based Security",
     detail:
-      "Only interactive islands — Navbar mobile toggle, DeckExplorer filters, 3D FlashcardViewer, CreateDeckForm validation, and ProgressDashboard — use 'use client'.",
+      "Passwords are hashed with bcryptjs, sessions are managed via Auth.js v5, proxy.ts guards protected routes, and every server handler checks session, role, and ownership.",
   },
   {
-    title: "Typed Mock Data & State",
+    title: "Relational Persistence",
     detail:
-      "16 curated decks (96 flashcards) live in data/decks.ts with strict TypeScript interfaces, while StudyProvider coordinates live Known/Review state across routes.",
+      "6 Prisma models (User, Deck, Flashcard, Tag, SavedDeck, CardProgress) persist custom decks, bookmarks, daily goals, and card mastery across refreshes.",
   },
 ];
 
@@ -35,12 +35,14 @@ export default function AboutPage() {
           About RecallForge
         </h1>
         <p className="mt-3 text-base leading-relaxed text-slate-600">
-          RecallForge is a frontend flashcard study application designed around{" "}
+          RecallForge is a full-stack flashcard study application designed
+          around{" "}
           <strong className="font-semibold text-slate-800">Active Recall</strong>
-          . Instead of passively re-reading notes, students test themselves with
-          two-sided flip cards, flag weak cards as{" "}
+          . Students test themselves with two-sided flip cards, flag weak cards
+          as{" "}
           <strong className="font-semibold text-amber-700">Needs Review</strong>,
-          and track mastery progress across subjects.
+          create private or public study decks, and persist their mastery
+          progress across sessions.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -55,7 +57,7 @@ export default function AboutPage() {
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold text-slate-900">
-          Technical Architecture
+          Full-Stack Architecture
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {ARCHITECTURE_HIGHLIGHTS.map((item) => (
@@ -73,7 +75,6 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-
     </div>
   );
 }

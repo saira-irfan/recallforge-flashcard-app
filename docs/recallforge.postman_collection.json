@@ -1,0 +1,174 @@
+{
+  "info": {
+    "name": "RecallForge Full-Stack API (Group G24)",
+    "description": "Postman collection for CS4032 Semester Project — RecallForge Flashcard Study App.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "deckId", "value": "network-security-essentials" },
+    { "key": "privateDeckId", "value": "saira-private-forensics-deck" },
+    { "key": "cardId", "value": "ns-1" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Register User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"New Student\",\n  \"email\": \"student2@test.com\",\n  \"password\": \"Student@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Decks - List with Search, Filter & Pagination",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/decks?q=security&category=Cybersecurity&page=1&limit=6"
+      }
+    },
+    {
+      "name": "Decks - Get Single Deck by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/decks/{{deckId}}"
+      }
+    },
+    {
+      "name": "Decks - Get Another User Private Deck (Expect 401/403)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/decks/{{privateDeckId}}"
+      }
+    },
+    {
+      "name": "Decks - Create Deck (Auth Required)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/decks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"API Security Basics\",\n  \"description\": \"Authentication, RBAC, and OWASP API Top 10 concepts.\",\n  \"category\": \"Cybersecurity\",\n  \"difficulty\": \"Intermediate\",\n  \"estimatedMinutes\": 10,\n  \"isPublic\": false,\n  \"tags\": [\"API\", \"OWASP\"],\n  \"cards\": [\n    { \"question\": \"What does HTTP 401 mean?\", \"answer\": \"Unauthorized — missing or invalid authentication.\", \"hint\": \"Who are you?\", \"tag\": \"HTTP\" },\n    { \"question\": \"What does HTTP 403 mean?\", \"answer\": \"Forbidden — authenticated user lacks permission.\", \"hint\": \"Role/ownership check failed.\", \"tag\": \"HTTP\" }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Decks - Update Deck (Owner or Admin)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/decks/{{deckId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estimatedMinutes\": 15\n}"
+        }
+      }
+    },
+    {
+      "name": "Decks - Delete Deck (Owner or Admin)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/decks/{{deckId}}"
+      }
+    },
+    {
+      "name": "Cards - List Cards in Deck",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/decks/{{deckId}}/cards"
+      }
+    },
+    {
+      "name": "Cards - Add Card to Deck (Owner or Admin)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/decks/{{deckId}}/cards",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"What is defense in depth?\",\n  \"answer\": \"Layering multiple independent security controls so one failure does not compromise the system.\",\n  \"hint\": \"Multiple security layers.\",\n  \"tag\": \"Security\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Cards - Update Flashcard",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/cards/{{cardId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tag\": \"Firewalls\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Cards - Delete Flashcard",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/cards/{{cardId}}"
+      }
+    },
+    {
+      "name": "Progress - Get My Study Snapshot (Auth Required)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/progress"
+      }
+    },
+    {
+      "name": "Progress - Mark Card Known / Review (Auth Required)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/progress",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deckId\": \"{{deckId}}\",\n  \"cardId\": \"{{cardId}}\",\n  \"status\": \"KNOWN\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Progress - Update Daily Goal (Auth Required)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/progress",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dailyGoal\": 25\n}"
+        }
+      }
+    },
+    {
+      "name": "Progress - Reset Deck Progress (Auth Required)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/progress?deckId={{deckId}}"
+      }
+    },
+    {
+      "name": "Saved Decks - Toggle Bookmark (Auth Required)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/saved-decks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deckId\": \"{{deckId}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin - List All Users (Admin Only)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/users"
+      }
+    }
+  ]
+}

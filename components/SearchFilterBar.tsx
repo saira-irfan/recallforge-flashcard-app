@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { DECK_CATEGORIES, DIFFICULTY_LEVELS } from "@/data/decks";
+import { DECK_CATEGORIES, DIFFICULTY_LEVELS } from "@/lib/constants";
 import { DeckCategory, DifficultyLevel, SortOption } from "@/types/flashcard";
 
 export interface SearchFilterBarProps {

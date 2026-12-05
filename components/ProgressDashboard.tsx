@@ -1,13 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useActionState, useState } from "react";
+import {
+  StudyActionState,
+  updateDailyGoalAction,
+} from "@/app/actions/study-actions";
 import { Badge } from "./Badge";
 import { Button } from "./Button";
 import { Modal } from "./Modal";
 import { ProgressBar } from "./ProgressBar";
 import { StatCard } from "./StatCard";
 import { useStudy } from "./StudyProvider";
+
+const INITIAL_GOAL_STATE: StudyActionState = {};
 
 export function ProgressDashboard() {
   const {
@@ -22,8 +28,21 @@ export function ProgressDashboard() {
 
   const [activeTab, setActiveTab] = useState<"studied" | "saved">("studied");
   const [goalDraft, setGoalDraft] = useState(String(dailyGoal));
-  const [goalSavedMsg, setGoalSavedMsg] = useState(false);
   const [deckToReset, setDeckToReset] = useState<string | null>(null);
+
+  const [goalState, goalFormAction, isGoalPending] = useActionState(
+    async (prev: StudyActionState, formData: FormData) => {
+      const res = await updateDailyGoalAction(prev, formData);
+      if (res.success) {
+        const parsed = Number(formData.get("dailyGoal"));
+        if (Number.isFinite(parsed)) {
+          await setDailyGoal(parsed);
+        }
+      }
+      return res;
+    },
+    INITIAL_GOAL_STATE
+  );
 
   const totalCards = decks.reduce((sum, d) => sum + d.cards.length, 0);
   const totalKnown = Object.values(progressByDeck).reduce(
@@ -42,16 +61,6 @@ export function ProgressDashboard() {
 
   const savedDecks = decks.filter((d) => favoriteDeckIds.includes(d.id));
   const shownDecks = activeTab === "studied" ? studiedDecks : savedDecks;
-
-  function handleSaveGoal(e: React.FormEvent) {
-    e.preventDefault();
-    const parsed = Number(goalDraft);
-    if (Number.isFinite(parsed) && parsed >= 5 && parsed <= 100) {
-      setDailyGoal(parsed);
-      setGoalSavedMsg(true);
-      setTimeout(() => setGoalSavedMsg(false), 3000);
-    }
-  }
 
   return (
     <div className="space-y-8">
@@ -95,7 +104,7 @@ export function ProgressDashboard() {
           </h2>
           <p className="mt-1 text-sm text-slate-600">
             Every time you flip a card and mark it Known or Needs Review, your
-            mastery updates live across the app.
+            mastery persists to your account in the database.
           </p>
           <div className="mt-5 space-y-4">
             <ProgressBar
@@ -114,7 +123,7 @@ export function ProgressDashboard() {
         </div>
 
         <form
-          onSubmit={handleSaveGoal}
+          action={goalFormAction}
           className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
         >
           <div>
@@ -133,6 +142,7 @@ export function ProgressDashboard() {
               </label>
               <input
                 id="daily-goal"
+                name="dailyGoal"
                 type="number"
                 min={5}
                 max={100}
@@ -143,14 +153,26 @@ export function ProgressDashboard() {
             </div>
           </div>
 
-          <div className="mt-4 flex items-center justify-between gap-2">
-            <Button type="submit" variant="primary" size="sm">
-              Update Goal
-            </Button>
-            {goalSavedMsg && (
-              <span className="text-xs font-semibold text-emerald-600">
-                Goal updated!
-              </span>
+          <div className="mt-4 flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <Button
+                type="submit"
+                variant="primary"
+                size="sm"
+                disabled={isGoalPending}
+              >
+                {isGoalPending ? "Saving..." : "Update Goal"}
+              </Button>
+              {goalState.success && goalState.message && (
+                <span className="text-xs font-semibold text-emerald-600">
+                  {goalState.message}
+                </span>
+              )}
+            </div>
+            {goalState.error && (
+              <p className="text-xs font-medium text-rose-600">
+                {goalState.error}
+              </p>
             )}
           </div>
         </form>
@@ -263,19 +285,13 @@ export function ProgressDashboard() {
                           Reset
                         </Button>
                       )}
-                      {deck.isCustom ? (
-                        <Button href="/decks" variant="primary" size="sm">
-                          Open in Library
-                        </Button>
-                      ) : (
-                        <Button
-                          href={`/decks/${deck.id}`}
-                          variant="primary"
-                          size="sm"
-                        >
-                          Study
-                        </Button>
-                      )}
+                      <Button
+                        href={`/decks/${deck.id}`}
+                        variant="primary"
+                        size="sm"
+                      >
+                        Study
+                      </Button>
                     </div>
                   </div>
                 </div>
@@ -292,7 +308,7 @@ export function ProgressDashboard() {
         onClose={() => setDeckToReset(null)}
         confirmLabel="Confirm Reset"
         onConfirm={() => {
-          if (deckToReset) resetDeckProgress(deckToReset);
+          if (deckToReset) void resetDeckProgress(deckToReset);
           setDeckToReset(null);
         }}
       />

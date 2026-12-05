@@ -1,55 +1,71 @@
 "use client";
 
 import React, { createContext, useContext, useState } from "react";
-import { INITIAL_DECKS } from "@/data/decks";
-import { Deck, DeckProgress } from "@/types/flashcard";
+import { Deck, DeckProgress, UserRole } from "@/types/flashcard";
+
+export interface SessionUserSummary {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+}
+
+interface StudyProviderProps {
+  children: React.ReactNode;
+  sessionUser: SessionUserSummary | null;
+  initialDecks: Deck[];
+  initialProgressByDeck: Record<string, DeckProgress>;
+  initialFavoriteDeckIds: string[];
+  initialDailyGoal: number;
+}
 
 interface StudyContextValue {
+  user: SessionUserSummary | null;
+  isAuthenticated: boolean;
   decks: Deck[];
   progressByDeck: Record<string, DeckProgress>;
   favoriteDeckIds: string[];
   dailyGoal: number;
-  setDailyGoal: (goal: number) => void;
-  markCardKnown: (deckId: string, cardId: string) => void;
-  markCardUnknown: (deckId: string, cardId: string) => void;
-  resetDeckProgress: (deckId: string) => void;
-  toggleFavoriteDeck: (deckId: string) => void;
+  setDailyGoal: (goal: number) => Promise<void>;
+  markCardKnown: (deckId: string, cardId: string) => Promise<void>;
+  markCardUnknown: (deckId: string, cardId: string) => Promise<void>;
+  resetDeckProgress: (deckId: string) => Promise<void>;
+  toggleFavoriteDeck: (deckId: string) => Promise<void>;
   addCustomDeck: (deck: Deck) => void;
 }
 
 const StudyContext = createContext<StudyContextValue | null>(null);
 
-const DEFAULT_PROGRESS: Record<string, DeckProgress> = {
-  "network-security-essentials": {
-    knownIds: ["ns-1", "ns-2", "ns-3"],
-    unknownIds: ["ns-4"],
-    lastStudiedAt: "Today",
-  },
-  "nextjs-app-router": {
-    knownIds: ["nx-1", "nx-2", "nx-3", "nx-4"],
-    unknownIds: [],
-    lastStudiedAt: "Yesterday",
-  },
-  "data-structures-algorithms": {
-    knownIds: ["ds-1", "ds-2"],
-    unknownIds: ["ds-3", "ds-5"],
-    lastStudiedAt: "2 days ago",
-  },
-};
+export function StudyProvider({
+  children,
+  sessionUser,
+  initialDecks,
+  initialProgressByDeck,
+  initialFavoriteDeckIds,
+  initialDailyGoal,
+}: StudyProviderProps) {
+  const [decks, setDecks] = useState<Deck[]>(initialDecks);
+  const [progressByDeck, setProgressByDeck] = useState<
+    Record<string, DeckProgress>
+  >(initialProgressByDeck);
+  const [favoriteDeckIds, setFavoriteDeckIds] = useState<string[]>(
+    initialFavoriteDeckIds
+  );
+  const [dailyGoal, setDailyGoalState] = useState<number>(initialDailyGoal);
 
-export function StudyProvider({ children }: { children: React.ReactNode }) {
-  const [customDecks, setCustomDecks] = useState<Deck[]>([]);
-  const [progressByDeck, setProgressByDeck] =
-    useState<Record<string, DeckProgress>>(DEFAULT_PROGRESS);
-  const [favoriteDeckIds, setFavoriteDeckIds] = useState<string[]>([
-    "network-security-essentials",
-    "nextjs-app-router",
-  ]);
-  const [dailyGoal, setDailyGoal] = useState<number>(20);
+  const isAuthenticated = Boolean(sessionUser?.id);
 
-  const decks = [...customDecks, ...INITIAL_DECKS];
+  async function setDailyGoal(goal: number) {
+    setDailyGoalState(goal);
+    if (!isAuthenticated) return;
+    await fetch("/api/progress", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ dailyGoal: goal }),
+    }).catch(() => null);
+  }
 
-  function markCardKnown(deckId: string, cardId: string) {
+  async function markCardKnown(deckId: string, cardId: string) {
     setProgressByDeck((prev) => {
       const current = prev[deckId] ?? { knownIds: [], unknownIds: [] };
       const knownIds = current.knownIds.includes(cardId)
@@ -65,9 +81,16 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         },
       };
     });
+
+    if (!isAuthenticated) return;
+    await fetch("/api/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ deckId, cardId, status: "KNOWN" }),
+    }).catch(() => null);
   }
 
-  function markCardUnknown(deckId: string, cardId: string) {
+  async function markCardUnknown(deckId: string, cardId: string) {
     setProgressByDeck((prev) => {
       const current = prev[deckId] ?? { knownIds: [], unknownIds: [] };
       const unknownIds = current.unknownIds.includes(cardId)
@@ -83,32 +106,52 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         },
       };
     });
+
+    if (!isAuthenticated) return;
+    await fetch("/api/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ deckId, cardId, status: "REVIEW" }),
+    }).catch(() => null);
   }
 
-  function resetDeckProgress(deckId: string) {
+  async function resetDeckProgress(deckId: string) {
     setProgressByDeck((prev) => {
       const next = { ...prev };
       delete next[deckId];
       return next;
     });
+
+    if (!isAuthenticated) return;
+    await fetch(`/api/progress?deckId=${encodeURIComponent(deckId)}`, {
+      method: "DELETE",
+    }).catch(() => null);
   }
 
-  function toggleFavoriteDeck(deckId: string) {
+  async function toggleFavoriteDeck(deckId: string) {
     setFavoriteDeckIds((prev) =>
       prev.includes(deckId)
         ? prev.filter((id) => id !== deckId)
         : [...prev, deckId]
     );
+
+    if (!isAuthenticated) return;
+    await fetch("/api/saved-decks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ deckId }),
+    }).catch(() => null);
   }
 
   function addCustomDeck(deck: Deck) {
-    setCustomDecks((prev) => [deck, ...prev]);
-    setFavoriteDeckIds((prev) => [deck.id, ...prev]);
+    setDecks((prev) => [deck, ...prev]);
   }
 
   return (
     <StudyContext.Provider
       value={{
+        user: sessionUser,
+        isAuthenticated,
         decks,
         progressByDeck,
         favoriteDeckIds,

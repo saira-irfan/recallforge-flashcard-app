@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { Deck, DeckCategory, DifficultyLevel, SortOption } from "@/types/flashcard";
+import { DeckCategory, DifficultyLevel, SortOption } from "@/types/flashcard";
 import { Button } from "./Button";
 import { DeckCard } from "./DeckCard";
-import { FlashcardViewer } from "./FlashcardViewer";
 import { SearchFilterBar } from "./SearchFilterBar";
 import { useStudy } from "./StudyProvider";
 
@@ -24,7 +23,6 @@ export function DeckExplorer({ initialCategory = "All" }: DeckExplorerProps) {
     DifficultyLevel | "All"
   >("All");
   const [sortBy, setSortBy] = useState<SortOption>("recommended");
-  const [activeCustomDeck, setActiveCustomDeck] = useState<Deck | null>(null);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -45,6 +43,7 @@ export function DeckExplorer({ initialCategory = "All" }: DeckExplorerProps) {
         deck.title,
         deck.description,
         deck.category,
+        deck.author,
         ...deck.tags,
       ]
         .join(" ")
@@ -73,29 +72,6 @@ export function DeckExplorer({ initialCategory = "All" }: DeckExplorerProps) {
 
   return (
     <div className="space-y-6">
-      {activeCustomDeck && (
-        <div className="space-y-4 rounded-3xl border border-indigo-200 bg-indigo-50/40 p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-                Custom Deck Session
-              </p>
-              <h2 className="text-xl font-bold text-slate-900">
-                {activeCustomDeck.title}
-              </h2>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setActiveCustomDeck(null)}
-            >
-              Close Session
-            </Button>
-          </div>
-          <FlashcardViewer deck={activeCustomDeck} />
-        </div>
-      )}
-
       <SearchFilterBar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -137,7 +113,6 @@ export function DeckExplorer({ initialCategory = "All" }: DeckExplorerProps) {
                 unknownCount={progress?.unknownIds.length ?? 0}
                 isFavorite={favoriteDeckIds.includes(deck.id)}
                 onToggleFavorite={toggleFavoriteDeck}
-                onStudyCustomDeck={(customDeck) => setActiveCustomDeck(customDeck)}
               />
             );
           })}

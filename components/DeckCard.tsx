@@ -13,7 +13,6 @@ export interface DeckCardProps {
   unknownCount?: number;
   isFavorite?: boolean;
   onToggleFavorite?: (deckId: string) => void;
-  onStudyCustomDeck?: (deck: Deck) => void;
 }
 
 const CATEGORY_TONE: Record<DeckCategory, BadgeTone> = {
@@ -37,14 +36,13 @@ export function DeckCard({
   unknownCount = 0,
   isFavorite = false,
   onToggleFavorite,
-  onStudyCustomDeck,
 }: DeckCardProps) {
   const totalCards = deck.cards.length;
   const studiedCount = knownCount + unknownCount;
 
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-200/60 ${
         variant === "featured"
           ? "border-indigo-200 shadow-sm"
           : "border-slate-200 shadow-xs"
@@ -56,10 +54,11 @@ export function DeckCard({
           alt={`${deck.title} cover illustration`}
           width={640}
           height={360}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-103"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110 duration-500"
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           <Badge label={deck.category} tone={CATEGORY_TONE[deck.category]} />
+          {deck.isPublic === false && <Badge label="Private" tone="rose" />}
         </div>
         {onToggleFavorite && (
           <button
@@ -103,23 +102,11 @@ export function DeckCard({
           </span>
         </div>
 
-        {deck.isCustom && onStudyCustomDeck ? (
-          <button
-            type="button"
-            onClick={() => onStudyCustomDeck(deck)}
-            className="mt-3 block text-left cursor-pointer"
-          >
-            <h3 className="text-lg font-bold text-slate-900 transition-colors group-hover:text-indigo-600">
-              {deck.title}
-            </h3>
-          </button>
-        ) : (
-          <Link href={`/decks/${deck.id}`} className="mt-3 block">
-            <h3 className="text-lg font-bold text-slate-900 transition-colors group-hover:text-indigo-600">
-              {deck.title}
-            </h3>
-          </Link>
-        )}
+        <Link href={`/decks/${deck.id}`} className="mt-3 block">
+          <h3 className="text-lg font-bold text-slate-900 transition-colors group-hover:text-indigo-600">
+            {deck.title}
+          </h3>
+        </Link>
 
         <p className="mt-1.5 line-clamp-2 text-sm text-slate-600">
           {deck.description}
@@ -153,29 +140,18 @@ export function DeckCard({
             <p className="mb-3 text-xs text-slate-400">
               {variant === "featured"
                 ? `Curated by ${deck.author}`
-                : "Not studied yet"}
+                : `By ${deck.author}`}
             </p>
           )}
 
-          {deck.isCustom && onStudyCustomDeck ? (
-            <Button
-              variant={variant === "featured" ? "primary" : "outline"}
-              size="sm"
-              className="w-full"
-              onClick={() => onStudyCustomDeck(deck)}
-            >
-              {studiedCount > 0 ? "Continue Custom Deck" : "Practice Custom Deck"}
-            </Button>
-          ) : (
-            <Button
-              href={`/decks/${deck.id}`}
-              variant={variant === "featured" ? "primary" : "outline"}
-              size="sm"
-              className="w-full"
-            >
-              {studiedCount > 0 ? "Continue Studying" : "Start Deck"}
-            </Button>
-          )}
+          <Button
+            href={`/decks/${deck.id}`}
+            variant={variant === "featured" ? "primary" : "outline"}
+            size="sm"
+            className="w-full"
+          >
+            {studiedCount > 0 ? "Continue Studying" : "Start Deck"}
+          </Button>
         </div>
       </div>
     </article>

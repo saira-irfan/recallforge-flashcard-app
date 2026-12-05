@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { DeckExplorer } from "@/components/DeckExplorer";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Study Decks",
   description:
-    "Browse, search, filter, and sort 16+ flashcard study decks across Cybersecurity, CS, Web Dev, Math, and Databases.",
+    "Browse, search, filter, and sort flashcard study decks across Cybersecurity, CS, Web Dev, Math, and Databases.",
 };
 
 export default function DecksPage() {

@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  INSTRUCTOR
+  ADMIN
+}
+
+enum ProgressStatus {
+  KNOWN
+  REVIEW
+}
+
+model User {
+  id           String         @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  email        String         @unique
+  passwordHash String?        // null for Google OAuth accounts
+  image        String?
+  role         Role           @default(USER)
+  dailyGoal    Int            @default(20)
+  decks        Deck[]
+  progress     CardProgress[]
+  savedDecks   SavedDeck[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+model Deck {
+  id               String         @id @default(auto()) @map("_id") @db.ObjectId
+  slug             String         @unique
+  title            String
+  description      String
+  category         String
+  difficulty       String
+  estimatedMinutes Int            @default(10)
+  coverImage       String         @default("/images/decks/custom-deck.svg")
+  isOfficial       Boolean        @default(false)
+  isFeatured       Boolean        @default(false)
+  isPublic         Boolean        @default(true)
+  authorId         String @db.ObjectId
+  author           User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  cards            Flashcard[]
+  tagIds           String[]       @db.ObjectId
+  tags             Tag[]          @relation(fields: [tagIds], references: [id])
+  savedBy          SavedDeck[]
+  progress         CardProgress[]
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model Flashcard {
+  id         String         @id @default(auto()) @map("_id") @db.ObjectId
+  deckId     String @db.ObjectId
+  deck       Deck           @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  question   String
+  answer     String
+  hint       String         @default("")
+  tag        String         @default("Concept")
+  orderIndex Int            @default(0)
+  progress   CardProgress[]
+  createdAt  DateTime       @default(now())
+}
+
+model Tag {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  name  String @unique
+  deckIds String[] @db.ObjectId
+  decks   Deck[]   @relation(fields: [deckIds], references: [id])
+}
+
+model SavedDeck {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String @db.ObjectId
+  deckId    String @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deck      Deck     @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, deckId])
+}
+
+model CardProgress {
+  id        String         @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String @db.ObjectId
+  deckId    String @db.ObjectId
+  cardId    String @db.ObjectId
+  status    ProgressStatus
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deck      Deck           @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  card      Flashcard      @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  updatedAt DateTime       @updatedAt
+
+  @@unique([userId, cardId])
+}
